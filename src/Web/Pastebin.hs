@@ -41,8 +41,7 @@ import Data.String (fromString)
 import qualified Data.Text as T
 import Data.Text.Encoding (decodeUtf8, encodeUtf8)
 import qualified Data.Text.Lazy as TL
-import Magic.Operations
-import Magic.Types
+import Magic.FilePath
 import NeatInterpolation (trimming)
 import Network.HTTP.Types.Header
 import Network.HTTP.Types.Method
@@ -252,8 +251,7 @@ putObject' req key = do
 getContentTypeFromMagic :: (MonadReader PastebinEnv m, MonadIO m) => FilePath -> m T.Text
 getContentTypeFromMagic file = do
   magicInst <- asks (^. magic)
-  result <- liftIO $ magicFile magicInst file
-  return (T.pack result)
+  liftIO $ magicFile magicInst file
 
 deleteObject :: (MonadReader PastebinEnv m, MonadResource m, MonadIO m) => Request -> (Response -> IO ResponseReceived) -> T.Text -> m ResponseReceived
 deleteObject _req respond key = do
