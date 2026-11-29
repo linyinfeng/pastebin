@@ -2,4 +2,4 @@
   pkgs ? import <nixpkgs> { },
 }:
 
-pkgs.haskellPackages.callPackage ./pastebin.nix { }
+pkgs.haskell.lib.compose.justStaticExecutables (pkgs.haskellPackages.callPackage ./pastebin.nix { })
