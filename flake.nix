@@ -30,7 +30,7 @@
         }:
         {
           packages = {
-            pastebin = pkgs.callPackage ./. { };
+            pastebin = import ./. { inherit pkgs; };
             default = self'.packages.pastebin;
           };
           overlayAttrs = {
