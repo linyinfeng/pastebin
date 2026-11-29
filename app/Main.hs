@@ -5,8 +5,7 @@ module Main where
 import qualified Amazonka as AWS
 import Control.Lens
 import Data.String
-import Magic.Init
-import Magic.Types
+import Magic
 import qualified Network.Wai.Handler.Warp as Warp
 import Network.Wai.Middleware.Autohead
 import Network.Wai.Middleware.RequestLogger
@@ -50,7 +49,7 @@ main = do
           { AWS.logger = awsLogger,
             AWS.overrides = serviceOverride
           }
-  magicInst <- magicOpen [MagicMime] -- output both mime type and mime encoding
+  magicInst <- magicOpen MagicMime -- output both mime type and mime encoding
   magicLoadDefault magicInst
   let env = PastebinEnv opts awsEnv magicInst
       port = opts ^. optPort
